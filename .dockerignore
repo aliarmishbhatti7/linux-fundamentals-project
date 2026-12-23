@@ -1,0 +1,6 @@
+.git
+*.pem
+.env
+*.log
+logs/
+evidence/
