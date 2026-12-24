@@ -1,0 +1,168 @@
+
+$ docker images
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE               ID             DISK USAGE   CONTENT SIZE   EXTRA
+ali-portfolio:1.0   596719092b81        102MB         28.8MB   U    
+mysite:1.0          596719092b81        102MB         28.8MB   U    
+nginx:alpine        25a0ee122bb0        103MB         29.7MB        
+[exit 0]
+
+$ docker ps
+CONTAINER ID   IMAGE        COMMAND                  CREATED          STATUS              PORTS                                 NAMES
+6d37033bf3ff   mysite:1.0   "/docker-entrypoint.…"   11 minutes ago   Up About a minute   0.0.0.0:80->80/tcp, [::]:80->80/tcp   mysite
+[exit 0]
+
+$ curl -I http://localhost
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0    823   0      0   0      0      0      0                              0  0    823   0      0   0      0      0      0                              0  0    823   0      0   0      0      0      0                              0
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Date: Thu, 24 Dec 2026 03:35:38 GMT
+Content-Type: text/html
+Content-Length: 823
+Last-Modified: Wed, 23 Dec 2026 20:57:02 GMT
+Connection: keep-alive
+ETag: "6b2c359e-337"
+Accept-Ranges: bytes
+
+[exit 0]
+
+$ apt list --upgradable
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Listing...
+[exit 0]
+
+$ cat /etc/apt/apt.conf.d/20auto-upgrades
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+[exit 0]
+
+$ sudo sshd -T | grep -E 'permitrootlogin|passwordauthentication'
+permitrootlogin no
+passwordauthentication no
+[exit 0]
+
+$ sudo ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp (OpenSSH)           ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (OpenSSH (v6))      ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+[exit 0]
+
+$ sudo ss -tulpn
+Netid State  Recv-Q Send-Q      Local Address:Port  Peer Address:PortProcess                                                
+udp   UNCONN 0      0      172.31.42.103%ens5:68         0.0.0.0:*    users:(("systemd-network",pid=606,fd=32))             
+udp   UNCONN 0      0               127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=769,fd=4))                      
+udp   UNCONN 0      0              127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=183,fd=18))             
+udp   UNCONN 0      0           127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=183,fd=16))             
+udp   UNCONN 0      0                   [::1]:323           [::]:*    users:(("chronyd",pid=769,fd=5))                      
+tcp   LISTEN 0      4096              0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=719,fd=3),("systemd",pid=1,fd=108))
+tcp   LISTEN 0      4096              0.0.0.0:80         0.0.0.0:*    users:(("docker-proxy",pid=1262,fd=7))                
+tcp   LISTEN 0      4096        127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=183,fd=17))             
+tcp   LISTEN 0      4096            127.0.0.1:35153      0.0.0.0:*    users:(("containerd",pid=758,fd=14))                  
+tcp   LISTEN 0      4096           127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=183,fd=19))             
+tcp   LISTEN 0      4096                 [::]:22            [::]:*    users:(("sshd",pid=719,fd=4),("systemd",pid=1,fd=109))
+tcp   LISTEN 0      4096                 [::]:80            [::]:*    users:(("docker-proxy",pid=1268,fd=7))                
+[exit 0]
+
+$ systemctl list-units --type=service --state=running --no-pager
+  UNIT                                           LOAD   ACTIVE SUB     DESCRIPTION
+  acpid.service                                  loaded active running ACPI event daemon
+  chrony.service                                 loaded active running chrony, an NTP client/server
+  containerd.service                             loaded active running containerd container runtime
+  cron.service                                   loaded active running Regular background program processing daemon
+  dbus.service                                   loaded active running D-Bus System Message Bus
+  docker.service                                 loaded active running Docker Application Container Engine
+  getty@tty1.service                             loaded active running Getty on tty1
+  irqbalance.service                             loaded active running irqbalance daemon
+  multipathd.service                             loaded active running Device-Mapper Multipath Device Controller
+  networkd-dispatcher.service                    loaded active running Dispatcher daemon for systemd-networkd
+  polkit.service                                 loaded active running Authorization Manager
+  rsyslog.service                                loaded active running System Logging Service
+  serial-getty@ttyS0.service                     loaded active running Serial Getty on ttyS0
+  snap.amazon-ssm-agent.amazon-ssm-agent.service loaded active running Service for snap application amazon-ssm-agent.amazon-ssm-agent
+  snapd.service                                  loaded active running Snap Daemon
+  ssh.service                                    loaded active running OpenBSD Secure Shell server
+  systemd-journald.service                       loaded active running Journal Service
+  systemd-logind.service                         loaded active running User Login Management
+  systemd-networkd.service                       loaded active running Network Management
+  systemd-resolved.service                       loaded active running Network Name Resolution
+  systemd-udevd.service                          loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service                                loaded active running Disk Manager
+  unattended-upgrades.service                    loaded active running Unattended Upgrades Shutdown
+  user@1000.service                              loaded active running User Manager for UID 1000
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+24 loaded units listed.
+[exit 0]
+
+$ sudo journalctl -u ssh --no-pager | grep -E 'Failed|Invalid user' | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort | uniq -c | sort -nr
+      1 182.189.174.204
+[exit 0]
+
+$ ls -l scripts
+total 16
+-rwxr-x--- 1 ubuntu ubuntu  803 Dec 24 03:21 backup.sh
+-rwxr-x--- 1 ubuntu ubuntu 1203 Dec 24 03:21 collect-evidence.sh
+-rwxr-x--- 1 ubuntu ubuntu 1061 Dec 24 03:21 deploy.sh
+-rwxr-x--- 1 ubuntu ubuntu  738 Dec 24 03:21 healthcheck.sh
+[exit 0]
+
+$ cat .gitignore .dockerignore
+*.pem
+.env
+*.log
+logs/
+*.docx
+.git
+*.pem
+.env
+*.log
+logs/
+evidence/
+[exit 0]
+
+$ crontab -l
+*/5 * * * * /home/ubuntu/linux-fundamentals-project/scripts/healthcheck.sh >> /home/ubuntu/logs/cron-health.log 2>&1
+0 2 * * * /home/ubuntu/linux-fundamentals-project/scripts/backup.sh >> /home/ubuntu/logs/backup.log 2>&1
+[exit 0]
+
+$ tail -n 10 ~/logs/*.log
+==> /home/ubuntu/logs/cron-health.log <==
+2026-12-24 03:25:01 OK status=200
+2026-12-24 03:30:01 OK status=200
+2026-12-24 03:35:01 OK status=200
+
+==> /home/ubuntu/logs/health.log <==
+2026-12-24 03:21:30 OK status=200
+2026-12-24 03:21:31 OK status=200
+2026-12-24 03:23:53 OK status=200
+2026-12-24 03:23:53 FAIL status=000
+2026-12-24 03:23:57 OK status=200
+2026-12-24 03:25:01 OK status=200
+2026-12-24 03:30:01 OK status=200
+2026-12-24 03:35:01 OK status=200
+[exit 0]
+
+$ ls -l ~/backups
+total 4
+-rw-rw-r-- 1 ubuntu ubuntu 1600 Dec 24 03:21 site-20261224-032131.tar.gz
+[exit 0]
+
+$ sudo grep 'Hardening index' /var/log/lynis.log
+2026-12-24 03:32:11 Hardening index : [65] [#############       ]
+[exit 0]
